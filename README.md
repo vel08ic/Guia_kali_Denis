@@ -1,4 +1,4 @@
-# 🐉 Guía de Kali Linux
+#  Guía de Kali Linux
 
 **Documentación personal sobre Linux, redes y ciberseguridad.**
 
@@ -8,7 +8,7 @@ El objetivo es construir una base de conocimientos mientras desarrollo habilidad
 
 ---
 
-## 🎯 Objetivos del proyecto
+##  Objetivos del proyecto
 
 - Aprender administración de sistemas Linux.
 - Dominar los comandos y operaciones de terminal.
@@ -20,7 +20,7 @@ El objetivo es construir una base de conocimientos mientras desarrollo habilidad
 
 ---
 
-## 📚 Índice de contenidos
+##  Índice de contenidos
 
 ### 01. Introducción
 - Introducción a Kali Linux.
@@ -79,7 +79,7 @@ El objetivo es construir una base de conocimientos mientras desarrollo habilidad
 
 ---
 
-## 🧪 Metodología
+##  Metodología
 
 Cada capítulo incluirá:
 
@@ -95,7 +95,7 @@ Las pruebas de seguridad se realizarán exclusivamente en entornos propios o sis
 
 ---
 
-## 🛠️ Tecnologías y herramientas
+##  Tecnologías y herramientas
 
 - Kali Linux.
 - Terminal Linux.
@@ -109,7 +109,7 @@ Las pruebas de seguridad se realizarán exclusivamente en entornos propios o sis
 
 ---
 
-## 👨‍💻 Autor
+##  Autor
 
 **Denis**
 
@@ -117,9 +117,9 @@ Estudiante de ASIX | Linux | Redes | Ciberseguridad
 
 ---
 
-## 📌 Estado del proyecto
+##  Estado del proyecto
 
-🟡 En desarrollo — Documentación en constante crecimiento.
+ En desarrollo — Documentación en constante crecimiento.
 
 ---
 
