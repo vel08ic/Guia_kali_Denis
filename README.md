@@ -111,16 +111,8 @@ Las pruebas de seguridad se realizarán exclusivamente en entornos propios o sis
 
 ##  Autor
 
-**Denis**
+**Denis Ferrando Velic**
 
-Estudiante de ASIX | Linux | Redes | Ciberseguridad
-
----
-
-##  Estado del proyecto
-
- En desarrollo — Documentación en constante crecimiento.
 
 ---
 
-*Este repositorio es un proyecto personal de aprendizaje. Su contenido se irá ampliando y actualizando a medida que adquiera nuevos conocimientos y experiencia práctica.*
