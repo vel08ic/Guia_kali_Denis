@@ -91,50 +91,8 @@ Kali Linux utiliza diferentes componentes:
 
 ---
 
-## 5. Comprobar la información del sistema
 
-Podemos utilizar varios comandos para conocer las características de nuestra instalación.
-
-### 5.1. Consultar la distribución
-
-```bash
-cat /etc/os-release
-```
-
-Muestra información sobre la distribución instalada.
-
-### 5.2. Consultar la versión del kernel
-
-```bash
-uname -r
-```
-
-Muestra la versión del núcleo Linux.
-
-### 5.3. Consultar toda la información del sistema
-
-```bash
-uname -a
-```
-
-Muestra información del kernel, arquitectura y nombre del equipo.
-
-### 5.4. Consultar la arquitectura
-
-```bash
-uname -m
-```
-
-Permite conocer la arquitectura del sistema.
-
-Ejemplos:
-
-- `x86_64`: arquitectura de 64 bits.
-- `aarch64`: arquitectura ARM de 64 bits.
-
----
-
-## 6. Ventajas y desventajas
+## 5. Ventajas y desventajas
 
 ### Ventajas
 
@@ -153,7 +111,7 @@ Ejemplos:
 
 ---
 
-## 7. Buenas prácticas
+## 6. Buenas prácticas
 
 Al trabajar con Kali Linux es importante seguir ciertas recomendaciones:
 
@@ -166,7 +124,7 @@ Al trabajar con Kali Linux es importante seguir ciertas recomendaciones:
 
 ---
 
-## 8. Resumen
+## 7. Resumen
 
 Kali Linux es una distribución especializada en ciberseguridad basada en Debian.
 
@@ -176,7 +134,7 @@ Para trabajar correctamente con Kali Linux es importante conocer los fundamentos
 
 ---
 
-## 9. Referencias
+## 8. Referencias
 
 - [Página oficial de Kali Linux](https://www.kali.org/)
 - [Documentación oficial de Kali Linux](https://www.kali.org/docs/)
