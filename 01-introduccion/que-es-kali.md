@@ -1,5 +1,7 @@
 # 01. Introducción a Kali Linux
 
+![Escritorio de Kali Linux](../images/instalacion/escritorio.jpg)
+
 ## 1. ¿Qué es Kali Linux?
 
 Kali Linux es una distribución de Linux basada en Debian, desarrollada y mantenida por Offensive Security.
