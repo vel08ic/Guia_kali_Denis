@@ -1,6 +1,6 @@
 # 01. Introducción a Kali Linux
 
-![Escritorio de Kali Linux](../images/instalacion/escritorio.jpg)
+![Escritorio de Kali Linux](../images/instalacion/escritorio1.jpg)
 
 ## 1. ¿Qué es Kali Linux?
 
