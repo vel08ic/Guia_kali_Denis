@@ -1,5 +1,7 @@
 # Instalación de Kali Linux
 
+![Escritorio de Kali Linux](../images/instalacion/escritorio.jpg)
+
 ## 1. Introducción
 
 Kali Linux puede instalarse de diferentes maneras dependiendo de las necesidades del usuario y del equipo disponible.
