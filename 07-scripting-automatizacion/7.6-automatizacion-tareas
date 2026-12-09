@@ -1,0 +1,286 @@
+# Automatización de tareas en Linux
+
+## 1. ¿Qué es la automatización de tareas?
+
+La automatización permite ejecutar comandos o scripts sin necesidad de que un usuario tenga que iniciarlos manualmente cada vez.
+
+En Linux podemos automatizar tareas como:
+
+- Realizar copias de seguridad.
+- Actualizar información del sistema.
+- Comprobar el espacio disponible en disco.
+- Limpiar archivos temporales.
+- Generar informes.
+- Supervisar servicios.
+
+La automatización es especialmente importante en la administración de sistemas, ya que permite ahorrar tiempo y reducir errores.
+
+## 2. El servicio cron
+
+`cron` es un servicio de Linux que permite programar la ejecución de comandos y scripts en fechas y horarios determinados.
+
+Para consultar el estado del servicio:
+
+```bash
+systemctl status cron
+```
+
+En algunas distribuciones, el servicio puede llamarse `crond`.
+
+Para iniciar el servicio:
+
+```bash
+sudo systemctl start cron
+```
+
+Para activarlo automáticamente al arrancar el sistema:
+
+```bash
+sudo systemctl enable cron
+```
+
+## 3. El comando crontab
+
+`crontab` permite administrar las tareas programadas de un usuario.
+
+Comandos principales:
+
+| Comando                 | Función                                                      |
+| ----------------------- | ------------------------------------------------------------ |
+| `crontab -e`            | Editar las tareas programadas.                               |
+| `crontab -l`            | Mostrar las tareas existentes.                               |
+| `crontab -r`            | Eliminar todas las tareas del usuario.                       |
+| `crontab -u usuario -l` | Consultar las tareas de otro usuario con permisos adecuados. |
+
+**Importante:** Antes de utilizar `crontab -r`, comprueba las tareas existentes, ya que elimina todas las entradas de la tabla del usuario.
+
+## 4. Sintaxis de crontab
+
+Cada tarea programada utiliza cinco campos de tiempo seguidos del comando que queremos ejecutar.
+
+```text
+MINUTO HORA DIA_MES MES DIA_SEMANA COMANDO
+```
+
+| Campo            | Valores permitidos           |
+| ---------------- | ---------------------------- |
+| Minuto           | 0-59                         |
+| Hora             | 0-23                         |
+| Día del mes      | 1-31                         |
+| Mes              | 1-12                         |
+| Día de la semana | 0-7                          |
+| Comando          | Instrucción que se ejecutará |
+
+En el campo del día de la semana, normalmente se utiliza `0` o `7` para representar el domingo.
+
+### Caracteres especiales
+
+| Símbolo | Significado             |
+| ------- | ----------------------- |
+| `*`     | Cualquier valor.        |
+| `,`     | Separar varios valores. |
+| `-`     | Indicar un intervalo.   |
+| `/`     | Indicar una frecuencia. |
+
+### Ejemplos
+
+Ejecutar un script todos los días a las 08:00:
+
+```bash
+0 8 * * * /home/denis/script.sh
+```
+
+Ejecutar un comando cada cinco minutos:
+
+```bash
+*/5 * * * * comando
+```
+
+Ejecutar un script todos los lunes a las 09:30:
+
+```bash
+30 9 * * 1 /home/denis/script.sh
+```
+
+Ejecutar un comando el primer día de cada mes:
+
+```bash
+0 0 1 * * comando
+```
+
+## 5. Crear una tarea automática
+
+Vamos a crear un script que registre la fecha y el espacio disponible en disco.
+
+Primero, creamos el archivo:
+
+```bash
+nano ~/informe_sistema.sh
+```
+
+Introducimos el siguiente contenido:
+
+```bash
+#!/bin/bash
+
+echo "===== INFORME DEL SISTEMA =====" >> ~/informe_sistema.log
+
+echo "Fecha: $(date)" >> ~/informe_sistema.log
+
+echo "Espacio disponible:" >> ~/informe_sistema.log
+
+df -h / >> ~/informe_sistema.log
+
+echo "" >> ~/informe_sistema.log
+```
+
+Guardamos el archivo y le damos permisos de ejecución:
+
+```bash
+chmod +x ~/informe_sistema.sh
+```
+
+Lo ejecutamos manualmente para comprobar que funciona:
+
+```bash
+~/informe_sistema.sh
+```
+
+Consultamos el resultado:
+
+```bash
+cat ~/informe_sistema.log
+```
+
+## 6. Programar el script con cron
+
+Ahora queremos que el informe se genere automáticamente todos los días a las 20:00.
+
+Abrimos el editor de tareas:
+
+```bash
+crontab -e
+```
+
+Añadimos esta línea:
+
+```bash
+0 20 * * * /home/denis/informe_sistema.sh
+```
+
+Guardamos los cambios.
+
+A partir de ese momento, cron ejecutará el script diariamente a la hora indicada, siempre que el sistema esté encendido y el servicio esté funcionando.
+
+Para comprobar que la tarea se ha guardado:
+
+```bash
+crontab -l
+```
+
+**Consejo:** Utiliza rutas absolutas en las tareas programadas. No des por hecho que cron tendrá el mismo entorno o directorio de trabajo que tu terminal.
+
+## 7. Redirigir la salida de las tareas
+
+Podemos guardar los resultados de una tarea en un archivo para consultar posteriormente qué ha ocurrido.
+
+Por ejemplo:
+
+```bash
+0 8 * * * /home/denis/script.sh >> /home/denis/registro.log 2>&1
+```
+
+En este ejemplo:
+
+- `>>` añade la salida al final del archivo.
+- `2>&1` redirige también los errores al mismo archivo.
+
+Esto permite revisar los resultados y detectar posibles problemas.
+
+## 8. Automatización con systemd timers
+
+Además de cron, Linux permite programar tareas mediante `systemd timers`.
+
+Los temporizadores de systemd permiten ejecutar servicios en momentos determinados o después de ciertos intervalos.
+
+Se utilizan junto con unidades `.service` y `.timer`.
+
+Algunas ventajas son:
+
+- Integración con systemd.
+- Posibilidad de consultar el estado de las tareas.
+- Registro de actividad mediante el sistema de logs.
+- Opciones avanzadas de planificación.
+
+Para consultar los temporizadores activos:
+
+```bash
+systemctl list-timers
+```
+
+Para consultar también los temporizadores inactivos:
+
+```bash
+systemctl list-timers --all
+```
+
+Para ver los registros de un servicio:
+
+```bash
+journalctl -u nombre_servicio
+```
+
+Cron suele ser suficiente para tareas periódicas sencillas, mientras que los temporizadores de systemd ofrecen una integración más completa con la administración del sistema.
+
+## 9. Buenas prácticas
+
+Al automatizar tareas en Linux, es recomendable:
+
+- Comprobar manualmente los scripts antes de programarlos.
+- Utilizar rutas absolutas.
+- Asignar los permisos necesarios, evitando permisos excesivos.
+- Guardar registros de ejecución.
+- Revisar periódicamente las tareas programadas.
+- Evitar ejecutar scripts desconocidos.
+- Comprobar que las tareas no consumen demasiados recursos.
+- Realizar copias de seguridad antes de automatizar operaciones importantes.
+
+## 10. Ejercicios prácticos
+
+### Ejercicio 1. Consultar tareas
+
+Muestra las tareas programadas del usuario actual utilizando `crontab`.
+
+### Ejercicio 2. Ejecución periódica
+
+Escribe una entrada de cron para ejecutar un script todos los días a las 22:30.
+
+### Ejercicio 3. Frecuencia de ejecución
+
+Escribe una entrada de cron para ejecutar un comando cada diez minutos.
+
+### Ejercicio 4. Informe automático
+
+Crea un script que guarde en un archivo:
+
+- La fecha y hora.
+- El usuario actual.
+- El espacio disponible en disco.
+- El tiempo que lleva encendido el sistema.
+
+Programa su ejecución diaria a las 21:00.
+
+### Ejercicio 5. Registro de errores
+
+Modifica una tarea programada para guardar tanto la salida normal como los errores en un archivo de registro.
+
+### Ejercicio 6. Temporizadores systemd
+
+Consulta los temporizadores activos del sistema e identifica alguno de los servicios que se ejecutan automáticamente.
+
+## 11. Recursos
+
+- [Manual de crontab](https://man7.org/linux/man-pages/man5/crontab.5.html)
+- [Manual de cron](https://man7.org/linux/man-pages/man8/cron.8.html)
+- [Documentación de systemd](https://www.freedesktop.org/software/systemd/man/latest/)
+- [GNU Bash Manual](https://www.gnu.org/software/bash/manual/)
